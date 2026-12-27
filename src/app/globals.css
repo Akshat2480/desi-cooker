@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fafaf7;
+  --foreground: #244b3e;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.font-oswald {
+  font-family: var(--font-oswald), sans-serif;
+}
+
+@theme {
+  /* primary : Jaffa orange */
+  --color-primary-50: #fdf7ef;
+  --color-primary-100: #fbecd9;
+  --color-primary-200: #f6d6b2;
+  --color-primary-300: #efb882;
+  --color-primary-400: #e68a42;
+  --color-primary-500: #e2752d;
+  --color-primary-600: #d45d22;
+  --color-primary-700: #b0471e;
+  --color-primary-800: #8c3a20;
+  --color-primary-900: #71311d;
+  --color-primary-950: #3d170d;
+
+  /* secondary :Forest green */
+  --color-secondary-50: #f1f8f4;
+  --color-secondary-100: #ddeee4;
+  --color-secondary-200: #bedccd;
+  --color-secondary-300: #92c3ad;
+  --color-secondary-400: #64a389;
+  --color-secondary-500: #43866c;
+  --color-secondary-600: #316a55;
+  --color-secondary-700: #275546;
+  --color-secondary-800: #244b3e;
+  --color-secondary-900: #1c382f;
+  --color-secondary-950: #0f1f1a;
 }
