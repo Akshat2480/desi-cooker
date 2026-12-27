@@ -1,4 +1,4 @@
-import { Clock3, MapPin } from "lucide-react";
+import { Clock3, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
             Desi Cooker<span className="text-primary-400">.</span>
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-6 text-white/70">
-            Fresh, comforting vegetarian food made to feel like home.
+            Fresh vegetarian food, made with care.
           </p>
         </div>
 
@@ -38,6 +38,17 @@ export default function Footer() {
               />
               <span>Open 10 AM – 8 PM</span>
             </p>
+            <Link
+              href="tel:+917696334223"
+              className="flex items-start gap-3 transition-colors hover:text-primary-300"
+            >
+              <Phone
+                aria-hidden="true"
+                size={17}
+                className="mt-0.5 shrink-0 text-primary-300"
+              />
+              <span>+91 76963 34223</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -45,7 +56,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-5 py-4 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <p>© {new Date().getFullYear()} Desi Cooker. All rights reserved.</p>
-          <p>Pure vegetarian food · Made fresh with care</p>
+          <p>Dine-in · Delivery · Pickup</p>
         </div>
       </div>
     </footer>

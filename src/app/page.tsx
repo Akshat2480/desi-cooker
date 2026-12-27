@@ -20,9 +20,8 @@ export default function Home() {
           </h1>
 
           <p className="mt-6 max-w-md text-base leading-7 text-secondary-600 sm:mt-8 sm:text-lg sm:leading-8 md:text-xl">
-            Food that feels like home. Fresh, comforting vegetarian meals,
-            thoughtfully prepared with love and served straight from our
-            kitchen.
+            Fresh vegetarian food, made with care. Dine in, get delivery, or
+            pick up your order.
           </p>
 
           <div className="mt-8 flex flex-col items-start gap-4 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
@@ -36,10 +35,6 @@ export default function Home() {
                 className="transition-transform duration-300 group-hover:translate-x-1"
               />
             </Link>
-
-            <span className="text-sm font-medium text-secondary-700">
-              Made fresh, served warm.
-            </span>
           </div>
         </div>
 
