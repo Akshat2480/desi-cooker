@@ -1,13 +1,8 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fafaf7;
-  --foreground: #244b3e;
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-secondary-800);
   font-family: var(--font-inter), sans-serif;
 }
 
@@ -20,6 +15,9 @@ body {
 }
 
 @theme {
+  /* surface */
+  --color-background: #fafaf7;
+
   /* primary : Jaffa orange */
   --color-primary-50: #fdf7ef;
   --color-primary-100: #fbecd9;

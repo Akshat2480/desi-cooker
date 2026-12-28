@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
+import CartDrawer from "@/components/CartDrawer";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/context/cartContext";
@@ -35,6 +36,7 @@ export default function RootLayout({
             {children}
             <Footer />
           </div>
+          <CartDrawer />
         </CartProvider>
       </body>
     </html>

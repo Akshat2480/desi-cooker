@@ -6,14 +6,14 @@ const locationUrl =
 
 export default function ContactPage() {
   return (
-    <main className="flex flex-1 items-center bg-[#fafaf7] px-5 py-12 text-secondary-800 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+    <main className="flex flex-1 items-center bg-background px-5 py-12 text-secondary-800 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
       <section className="mx-auto grid w-full max-w-7xl items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
-        <div>
+        <div className="min-w-0">
           <p className="mb-4 text-xs font-bold tracking-[0.2em] text-primary-600">
             CONTACT
           </p>
 
-          <h1 className="font-oswald text-5xl font-bold uppercase leading-none sm:text-6xl lg:text-7xl">
+          <h1 className="font-oswald text-5xl font-bold uppercase leading-none text-secondary-900 sm:text-6xl lg:text-7xl">
             Visit Desi Cooker.
           </h1>
 
@@ -27,7 +27,7 @@ export default function ContactPage() {
                 <MapPin aria-hidden="true" size={20} />
               </span>
               <div>
-                <h2 className="font-bold text-secondary-800">Our location</h2>
+                <h2 className="font-bold text-secondary-900">Our location</h2>
                 <p className="mt-1 text-sm leading-6 text-secondary-600">
                   Near Libra, Khanna, Punjab
                 </p>
@@ -35,7 +35,7 @@ export default function ContactPage() {
                   href={locationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-700 underline decoration-primary-300 underline-offset-4 transition-colors hover:text-primary-500"
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 underline decoration-primary-300 underline-offset-4 transition-colors hover:text-primary-700"
                 >
                   Open in Google Maps
                   <ArrowRight aria-hidden="true" size={15} />
@@ -48,7 +48,7 @@ export default function ContactPage() {
                 <Clock3 aria-hidden="true" size={20} />
               </span>
               <div>
-                <h2 className="font-bold text-secondary-800">Opening hours</h2>
+                <h2 className="font-bold text-secondary-900">Opening hours</h2>
                 <p className="mt-1 text-sm leading-6 text-secondary-600">
                   10:00 AM – 8:00 PM
                 </p>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                 <Phone aria-hidden="true" size={20} />
               </span>
               <div>
-                <h2 className="font-bold text-secondary-800">Call us</h2>
+                <h2 className="font-bold text-secondary-900">Call us</h2>
                 <Link
                   href="tel:+917696334223"
                   className="mt-1 inline-block text-sm text-secondary-600 underline decoration-secondary-300 underline-offset-4 transition-colors hover:text-primary-600"
@@ -75,7 +75,7 @@ export default function ContactPage() {
                 <ShoppingBag aria-hidden="true" size={20} />
               </span>
               <div>
-                <h2 className="font-bold text-secondary-800">
+                <h2 className="font-bold text-secondary-900">
                   Delivery, dine-in &amp; pickup
                 </h2>
                 <p className="mt-1 max-w-md text-sm leading-6 text-secondary-600">
@@ -88,18 +88,18 @@ export default function ContactPage() {
 
           <Link
             href="/menu"
-            className="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-secondary-700 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:mt-10 sm:px-7"
+            className="mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-secondary-800 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:mt-10 sm:px-7"
           >
             VIEW THE MENU
             <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
 
-        <aside className="rounded-3xl border border-secondary-100 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <aside className="min-w-0 rounded-3xl border border-secondary-100 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
           <p className="text-xs font-bold tracking-[0.18em] text-primary-600">
             QUESTIONS?
           </p>
-          <h2 className="mt-3 font-oswald text-3xl font-semibold text-secondary-800 sm:text-4xl">
+          <h2 className="mt-3 font-oswald text-3xl font-semibold text-secondary-900 sm:text-4xl">
             Call us.
           </h2>
           <p className="mt-4 text-sm leading-7 text-secondary-600 sm:text-base">

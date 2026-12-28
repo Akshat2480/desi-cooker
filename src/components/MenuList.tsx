@@ -87,12 +87,12 @@ function MenuListItem({ item }: MenuItemProps) {
           : "border-secondary-100 bg-secondary-50/50"
       }`}
     >
-      <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl bg-secondary-50 ring-1 ring-inset ring-secondary-900/5 sm:aspect-square sm:w-36 md:w-40">
+      <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl bg-secondary-50 ring-1 ring-inset ring-secondary-900/5 sm:aspect-square sm:w-36 lg:w-32 xl:w-40">
         <Image
           src={item.image}
           alt={item.description}
           fill
-          sizes="(max-width: 639px) 100vw, (max-width: 767px) 144px, 160px"
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 144px, (max-width: 1279px) 128px, 160px"
           className={`object-cover transition-transform duration-500 ${
             item.availability
               ? "group-hover/card:scale-105"
@@ -101,11 +101,7 @@ function MenuListItem({ item }: MenuItemProps) {
         />
 
         {!item.availability && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-red-800 shadow-sm">
-            <span
-              className="size-1.5 rounded-full bg-red-800"
-              aria-hidden="true"
-            />
+          <span className="absolute left-2 top-2 inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-secondary-600 shadow-sm ring-1 ring-inset ring-secondary-200">
             Unavailable
           </span>
         )}
@@ -118,9 +114,9 @@ function MenuListItem({ item }: MenuItemProps) {
           </h3>
 
           {item.availability && (
-            <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-secondary-500">
+            <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-secondary-600">
               <span
-                className="size-1.5 rounded-full bg-primary-600"
+                className="size-1.5 rounded-full bg-secondary-500"
                 aria-hidden="true"
               />
               <span className="hidden sm:inline">Available</span>
@@ -138,7 +134,7 @@ function MenuListItem({ item }: MenuItemProps) {
           </span>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-4">
           <p
             className={`font-oswald text-2xl font-bold leading-none tabular-nums tracking-tight ${
               item.availability ? "text-secondary-900" : "text-secondary-500"

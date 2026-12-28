@@ -14,6 +14,10 @@ type CartContextValue = {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  toggleDrawer: () => void;
   addItem: (item: MenuItem) => void;
   removeItem: (itemId: string) => void;
   updateQuantity: (itemId: string, quantity: number) => void;
@@ -27,6 +31,7 @@ const LOCAL_STORAGE_KEY = "desi-cooker-cart";
 export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -93,6 +98,18 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
     setItems([]);
   };
 
+  const openDrawer = () => {
+    setIsDrawerOpen(true);
+  };
+
+  const closeDrawer = () => {
+    setIsDrawerOpen(false);
+  };
+
+  const toggleDrawer = () => {
+    setIsDrawerOpen((open) => !open);
+  };
+
   const value: CartContextValue = {
     items,
     itemCount: items.reduce((total, item) => total + item.quantity, 0),
@@ -100,6 +117,10 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
       (total, item) => total + item.price * item.quantity,
       0,
     ),
+    isDrawerOpen,
+    openDrawer,
+    closeDrawer,
+    toggleDrawer,
     addItem,
     removeItem,
     updateQuantity,
