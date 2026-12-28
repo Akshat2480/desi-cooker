@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { useCart } from "@/context/cartContext";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -8,6 +9,46 @@ const navLinks = [
   { label: "ORDER", href: "/menu" },
   { label: "CONTACT", href: "/contact" },
 ];
+
+type CartLinkProps = {
+  compact?: boolean;
+};
+
+function CartLink({ compact = false }: CartLinkProps) {
+  const { itemCount } = useCart();
+  const hasItems = itemCount > 0;
+
+  return (
+    <Link
+      href="/cart"
+      aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}
+      className={`relative inline-flex h-10 items-center justify-center gap-2 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 ${
+        compact ? "w-10" : "px-4 text-xs font-semibold tracking-[0.14em]"
+      } ${
+        hasItems
+          ? "bg-primary-600 text-white shadow-sm hover:bg-primary-700"
+          : "border border-secondary-200 bg-white text-secondary-800 hover:border-primary-600/30 hover:bg-primary-50 hover:text-primary-700"
+      }`}
+    >
+      <ShoppingBag size={18} aria-hidden="true" />
+
+      {!compact && <span>CART</span>}
+
+      {hasItems && (
+        <span
+          aria-hidden="true"
+          className={`flex items-center justify-center rounded-full text-[11px] font-bold leading-none tabular-nums ${
+            compact
+              ? "absolute -right-1 -top-1 size-5 bg-secondary-900 text-white ring-2 ring-white"
+              : "min-w-5 bg-white/20 px-1.5 py-1 text-white"
+          }`}
+        >
+          {itemCount}
+        </span>
+      )}
+    </Link>
+  );
+}
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,12 +60,13 @@ export default function Navigation() {
           <li key={href}>
             <Link
               href={href}
-              className="rounded-sm transition-colors hover:text-primary-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500"
+              className="inline-flex min-h-10 items-center rounded-full px-3 text-secondary-800 transition-colors hover:bg-secondary-50 hover:text-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
             >
               {label}
             </Link>
           </li>
         ))}
+        <CartLink />
       </ul>
 
       <button
@@ -48,12 +90,13 @@ export default function Navigation() {
               <Link
                 href={href}
                 onClick={() => setIsOpen(false)}
-                className="block rounded-xl px-4 py-3 transition-colors hover:bg-secondary-50 hover:text-primary-600 focus-visible:outline-2 focus-visible:outline-primary-500"
+                className="block rounded-xl px-4 py-3 text-secondary-800 transition-colors hover:bg-secondary-50 hover:text-primary-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
               >
                 {label}
               </Link>
             </li>
           ))}
+          <CartLink />
         </ul>
       )}
     </nav>
