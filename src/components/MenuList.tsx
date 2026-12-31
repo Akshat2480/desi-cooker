@@ -79,13 +79,17 @@ function QuantitySelector({ item }: MenuItemProps) {
 }
 
 function MenuListItem({ item }: MenuItemProps) {
+  const isFeatured = item.id === "special-thali";
+
   return (
     <li
       className={`group/card relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border p-3 transition duration-300 sm:flex-row sm:gap-5 sm:p-4 ${
         item.availability
-          ? "border-secondary-100 bg-white shadow-sm hover:-translate-y-1 hover:border-primary-600/20 hover:shadow-xl hover:shadow-secondary-900/10"
+          ? isFeatured
+            ? "border-primary-200 bg-primary-50/60 shadow-md ring-1 ring-primary-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-900/10"
+            : "border-secondary-100 bg-white shadow-sm hover:-translate-y-1 hover:border-primary-600/20 hover:shadow-xl hover:shadow-secondary-900/10"
           : "border-secondary-100 bg-secondary-50/50"
-      }`}
+      } ${isFeatured ? "lg:col-span-2" : ""}`}
     >
       <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-2xl bg-secondary-50 ring-1 ring-inset ring-secondary-900/5 sm:aspect-square sm:w-36 lg:w-32 xl:w-40">
         <Image
@@ -109,9 +113,16 @@ function MenuListItem({ item }: MenuItemProps) {
 
       <div className="flex min-w-0 flex-1 flex-col px-1 pb-1 sm:px-0 sm:py-1 sm:pr-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-oswald text-xl font-semibold leading-tight tracking-tight text-secondary-900 sm:text-2xl">
-            {item.name}
-          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-oswald text-xl font-semibold leading-tight tracking-tight text-secondary-900 sm:text-2xl">
+              {item.name}
+            </h3>
+            {isFeatured && (
+              <span className="inline-flex items-center rounded-full bg-primary-600 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-white">
+                Complete meal
+              </span>
+            )}
+          </div>
 
           {item.availability && (
             <span className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-secondary-600">
