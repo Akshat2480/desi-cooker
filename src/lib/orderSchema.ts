@@ -18,6 +18,11 @@ const timeSchema = z.string().regex(
   "Choose a valid time.",
 );
 
+const pickupTimeSchema = timeSchema.refine(
+  (time) => time >= "10:00" && time <= "21:00",
+  { message: "Pickup time must be between 10:00 AM and 9:00 PM." },
+);
+
 export const orderSchema = z.discriminatedUnion("orderType", [
   z.object({
     ...commonOrderFields,
@@ -28,7 +33,7 @@ export const orderSchema = z.discriminatedUnion("orderType", [
   z.object({
     ...commonOrderFields,
     orderType: z.literal("pickup"),
-    pickupTime: timeSchema,
+    pickupTime: pickupTimeSchema,
   }),
   z.object({
     ...commonOrderFields,

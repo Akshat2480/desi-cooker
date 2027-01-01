@@ -5,8 +5,10 @@ import { MenuItem } from "@/types/menu";
 import {
   createContext,
   ReactNode,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
@@ -59,7 +61,7 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(items));
   }, [items, isLoaded]);
 
-  const addItem = (item: MenuItem): void => {
+  const addItem = useCallback((item: MenuItem): void => {
     if (!item.availability) return;
 
     setItems((prev) => {
@@ -75,15 +77,15 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
 
       return [...prev, { ...item, quantity: 1 }];
     });
-  };
+  }, []);
 
-  const removeItem = (itemId: string): void => {
+  const removeItem = useCallback((itemId: string): void => {
     setItems((prev) => prev.filter((cartItem) => cartItem.id !== itemId));
-  };
+  }, []);
 
-  const updateQuantity = (itemId: string, quantity: number): void => {
+  const updateQuantity = useCallback((itemId: string, quantity: number): void => {
     if (quantity <= 0) {
-      removeItem(itemId);
+      setItems((prev) => prev.filter((cartItem) => cartItem.id !== itemId));
       return;
     }
 
@@ -92,40 +94,53 @@ export function CartProvider({ children }: Readonly<{ children: ReactNode }>) {
         cartItem.id === itemId ? { ...cartItem, quantity } : cartItem,
       ),
     );
-  };
+  }, []);
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setItems([]);
-  };
+  }, []);
 
-  const openDrawer = () => {
+  const openDrawer = useCallback(() => {
     setIsDrawerOpen(true);
-  };
+  }, []);
 
-  const closeDrawer = () => {
+  const closeDrawer = useCallback(() => {
     setIsDrawerOpen(false);
-  };
+  }, []);
 
-  const toggleDrawer = () => {
+  const toggleDrawer = useCallback(() => {
     setIsDrawerOpen((open) => !open);
-  };
+  }, []);
 
-  const value: CartContextValue = {
-    items,
-    itemCount: items.reduce((total, item) => total + item.quantity, 0),
-    subtotal: items.reduce(
-      (total, item) => total + item.price * item.quantity,
-      0,
-    ),
-    isDrawerOpen,
-    openDrawer,
-    closeDrawer,
-    toggleDrawer,
-    addItem,
-    removeItem,
-    updateQuantity,
-    clearCart,
-  };
+  const value = useMemo<CartContextValue>(
+    () => ({
+      items,
+      itemCount: items.reduce((total, item) => total + item.quantity, 0),
+      subtotal: items.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0,
+      ),
+      isDrawerOpen,
+      openDrawer,
+      closeDrawer,
+      toggleDrawer,
+      addItem,
+      removeItem,
+      updateQuantity,
+      clearCart,
+    }),
+    [
+      items,
+      isDrawerOpen,
+      openDrawer,
+      closeDrawer,
+      toggleDrawer,
+      addItem,
+      removeItem,
+      updateQuantity,
+      clearCart,
+    ],
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

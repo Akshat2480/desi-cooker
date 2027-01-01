@@ -1,15 +1,19 @@
 "use client";
 
 import { useCart } from "@/context/cartContext";
-import { ArrowRight, Clock3 } from "lucide-react";
+import { ArrowRight, Clock3, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 type CheckoutSummeryProps = {
   orderType: "delivery" | "pickup" | "dine-in";
+  pending: boolean;
 };
 
-export default function CheckoutSummery({ orderType }: CheckoutSummeryProps) {
+export default function CheckoutSummery({
+  orderType,
+  pending,
+}: CheckoutSummeryProps) {
   const { items, subtotal } = useCart();
 
   return (
@@ -91,10 +95,22 @@ export default function CheckoutSummery({ orderType }: CheckoutSummeryProps) {
       <button
         type="submit"
         form="checkout-form"
-        disabled={items.length === 0}
-        className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary-600 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed disabled:bg-secondary-200 disabled:text-secondary-500"
+        disabled={items.length === 0 || pending}
+        aria-busy={pending}
+        className={`mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-bold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 disabled:cursor-not-allowed ${
+          pending
+            ? "bg-primary-600/80 text-white"
+            : "bg-primary-600 hover:bg-primary-700 disabled:bg-secondary-200 disabled:text-secondary-500"
+        }`}
       >
-        Place order · ₹{subtotal}
+        {pending ? (
+          <>
+            <Loader2 aria-hidden="true" size={16} className="animate-spin" />
+            Placing order...
+          </>
+        ) : (
+          `Place order · ₹${subtotal}`
+        )}
       </button>
 
       <div className="mt-5 border-t border-secondary-100 pt-4">

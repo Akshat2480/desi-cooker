@@ -10,11 +10,22 @@ function getText(formData: FormData, fieldName: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-export async function createOrderAction(formData: FormData) {
+type ActionState = {
+  error: string;
+  orderId: string | null;
+};
+
+export async function createOrderAction(
+  _prevState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
   const itemsField = formData.get("items");
 
   if (typeof itemsField !== "string") {
-    throw new Error("Your cart data is missing. Please review your cart.");
+    return {
+      error: "Your cart data is missing. Please review your cart.",
+      orderId: null,
+    };
   }
 
   let items: unknown;
@@ -22,7 +33,10 @@ export async function createOrderAction(formData: FormData) {
   try {
     items = JSON.parse(itemsField);
   } catch {
-    throw new Error("Your cart data is invalid. Please review your cart.");
+    return {
+      error: "Your cart data is invalid. Please review your cart.",
+      orderId: null,
+    };
   }
 
   const orderType = getText(formData, "orderType");
@@ -54,9 +68,10 @@ export async function createOrderAction(formData: FormData) {
   const validation = orderSchema.safeParse(submittedOrder);
 
   if (!validation.success) {
-    throw new Error(
-      validation.error.issues[0]?.message ?? "Invalid order details.",
-    );
+    return {
+      error: validation.error.issues[0]?.message ?? "Invalid order details.",
+      orderId: null,
+    };
   }
 
   const order = validation.data;
@@ -68,16 +83,27 @@ export async function createOrderAction(formData: FormData) {
     const menuItem = menuItems.find((menuItem) => menuItem.id === item.id);
 
     if (!menuItem) {
-      throw new Error(`Menu item "${item.id}" was not found.`);
+      return { error: `Menu item "${item.id}" was not found.`, orderId: null };
     }
 
     if (!menuItem.availability) {
-      throw new Error(`${menuItem.name} is currently unavailable.`);
+      return {
+        error: `${menuItem.name} is currently unavailable.`,
+        orderId: null,
+      };
     }
 
     total += menuItem.price * item.quantity;
   }
 
-  await connectDB();
-  await Order.create({ ...order, total });
+  try {
+    await connectDB();
+    const savedOrder = await Order.create({ ...order, total });
+    return { error: "", orderId: savedOrder._id.toString() };
+  } catch {
+    return {
+      error: "Could not create order right now! Please try again later",
+      orderId: null,
+    };
+  }
 }

@@ -3,9 +3,18 @@
 import CheckoutSummery from "@/components/CheckoutSummery";
 import { useCart } from "@/context/cartContext";
 import { createOrderAction } from "@/lib/actions";
-import { ArrowLeft, Sprout, Store, Truck, Utensils } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  CircleAlert,
+  Sprout,
+  Store,
+  Truck,
+  Utensils,
+} from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useRef, useState } from "react";
 
 type OrderType = "delivery" | "pickup" | "dine-in";
 
@@ -19,8 +28,19 @@ const orderTypes: { value: OrderType; label: string; icon: typeof Truck }[] = [
 ];
 
 export default function CheckoutPage() {
-  const { items } = useCart();
+  const { items, clearCart } = useCart();
+  const router = useRouter();
   const [orderType, setOrderType] = useState<OrderType>("delivery");
+  const [state, formAction, pending] = useActionState(createOrderAction, {
+    error: "",
+    orderId: null,
+  });
+
+  useEffect(() => {
+    if (!state.orderId) return;
+    clearCart();
+    router.replace(`/thank-you?orderId=${state.orderId}`);
+  }, [state.orderId, router, clearCart]);
 
   return (
     <main className="flex-1 bg-background px-5 pb-12 text-secondary-900 sm:px-8 sm:pb-16 lg:px-10">
@@ -50,10 +70,32 @@ export default function CheckoutPage() {
 
         <div className="checkout-layout grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:gap-8">
           <form
-            action={createOrderAction}
+            action={formAction}
             id="checkout-form"
             className="checkout-form flex flex-col gap-4"
           >
+            {/* Error Handling */}
+            {state.error && (
+              <div
+                role="alert"
+                className="flex items-start gap-3 rounded-2xl border border-primary-200 bg-primary-50 px-4 py-3.5 text-primary-800 shadow-sm"
+              >
+                <CircleAlert
+                  aria-hidden="true"
+                  className="mt-0.5 shrink-0 text-primary-600"
+                  size={19}
+                />
+                <div>
+                  <p className="text-sm font-semibold">
+                    Please check your order details
+                  </p>
+                  <p className="mt-1 text-sm leading-5 text-primary-700">
+                    {state.error}
+                  </p>
+                </div>
+              </div>
+            )}
+
             {/* Order Type */}
             <section className="rounded-3xl border border-secondary-100 bg-white p-5 shadow-sm sm:p-6">
               <h2 className="font-oswald text-xl font-semibold sm:text-2xl">
@@ -101,7 +143,6 @@ export default function CheckoutPage() {
                     name="name"
                     autoComplete="name"
                     required
-                    defaultValue="Akshat"
                     className={`${fieldClassName} mt-2`}
                     placeholder="Your name"
                   />
@@ -121,7 +162,6 @@ export default function CheckoutPage() {
                       pattern="[6-9][0-9]{9}"
                       maxLength={10}
                       required
-                      defaultValue="8852050905"
                       className="h-full min-w-0 flex-1 px-3 text-sm text-secondary-900 outline-none"
                       placeholder="10-digit mobile number"
                     />
@@ -179,7 +219,7 @@ export default function CheckoutPage() {
                     type="time"
                     name="pickupTime"
                     min="10:00"
-                    max="21:00"
+                    max="20:00"
                     defaultValue="18:00"
                     className={`${fieldClassName} mt-2`}
                   />
@@ -209,6 +249,8 @@ export default function CheckoutPage() {
                       type="time"
                       name="arrivalTime"
                       defaultValue="18:00"
+                      min="10:00"
+                      max="20:00"
                       className={`${fieldClassName} mt-2`}
                     />
                   </label>
@@ -263,7 +305,7 @@ export default function CheckoutPage() {
             </section>
           </form>
 
-          <CheckoutSummery orderType={orderType} />
+          <CheckoutSummery orderType={orderType} pending={pending} />
         </div>
       </div>
     </main>
