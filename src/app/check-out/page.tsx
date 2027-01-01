@@ -78,11 +78,12 @@ export default function CheckoutPage() {
                   </label>
                 ))}
                 <input
-                  hidden
-                  defaultValue={JSON.stringify(
+                  type="hidden"
+                  name="items"
+                  readOnly
+                  value={JSON.stringify(
                     items.map(({ id, quantity }) => ({ id, quantity })),
                   )}
-                  name="items"
                 />
               </div>
             </section>
